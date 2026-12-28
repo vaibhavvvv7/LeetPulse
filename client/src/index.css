@@ -1,0 +1,57 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body,
+  #root {
+    min-height: 100%;
+    background-color: #090c12;
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: #232c3e transparent;
+  }
+
+  *::-webkit-scrollbar {
+    width: 7px;
+    height: 7px;
+  }
+
+  *::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  *::-webkit-scrollbar-thumb {
+    background-color: #232c3e;
+    border-radius: 9999px;
+  }
+}
+
+@layer components {
+  .card {
+    @apply bg-surface border border-borderline rounded-xl;
+  }
+
+  .card-elevated {
+    @apply bg-elevated border border-borderline rounded-xl;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-pulse px-4 py-2 text-sm font-semibold text-slate-950 transition hover:bg-pulse-bright disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg border border-borderline bg-elevated px-3.5 py-2 text-sm font-medium text-slate-200 transition hover:border-slate-500 hover:text-white disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .input-field {
+    @apply w-full rounded-lg border border-borderline bg-canvas px-3.5 py-2 text-sm text-slate-100 placeholder-slate-500 outline-none transition focus:border-pulse focus:ring-1 focus:ring-pulse/40;
+  }
+
+  .badge {
+    @apply inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-medium;
+  }
+}
